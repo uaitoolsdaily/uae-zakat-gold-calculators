@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakat on Gold Calculator: 85g Nisab and 2.5%</title>
+<meta name="description" content="Free zakat on gold calculator. Enter weight, karat and today's 24k price to check nisab (85g) and zakat due at 2.5%.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/gold-zakat-calculator.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/gold-zakat-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/ar-gold-zakat-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the nisab of gold?","acceptedAnswer":{"@type":"Answer","text":"Commonly 85 grams of pure gold."}},{"@type":"Question","name":"Is worn gold jewellery zakatable?","acceptedAnswer":{"@type":"Answer","text":"Scholars differ. Ask a qualified scholar."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Zakat, Gold and Savings Calculators</a><a class="lang" href="ar-gold-zakat-calculator.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Zakat on Gold Calculator</h1>
+<p class="lead">Check whether your gold reaches nisab and the zakat due.</p>
+<form id="f" class="card" novalidate>
+  <label for="w">Weight (grams)</label>
+  <input id="w" name="w" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 20" value="">
+  <label for="k">Karat</label>
+  <select id="k" name="k"><option value="24">24K</option><option value="22" selected>22K</option><option value="21">21K</option><option value="18">18K</option></select>
+  <label for="p">Today's 24k price per gram (AED)</label>
+  <input id="p" name="p" type="number" min="0" step="any" inputmode="decimal" placeholder="type today's price" value="">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Guidance only.</strong> Zakat rules have different scholarly opinions and depend on your situation. The calculators use the commonly cited nisab of 85 grams of gold and a rate of 2.5%. Gold prices are not built in: type today's price. For rulings, ask a qualified scholar or your local authority. Not financial or religious advice.</div>
+<h2>Zakat on gold</h2><p>Convert your gold to its pure 24k equivalent. If it reaches <strong>85 grams</strong> and you held it for a lunar year, zakat is <strong>2.5%</strong> of its value. Scholars differ on whether jewellery worn regularly is zakatable, so ask a scholar for your case.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the nisab of gold?</summary><p>Commonly 85 grams of pure gold.</p></details>
+<details><summary>Is worn gold jewellery zakatable?</summary><p>Scholars differ. Ask a qualified scholar.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Zakat calculator</a></li><li><a href="gold-value-calculator-by-karat.html">Gold value by karat</a></li><li><a href="gold-zakat-calculator.html">Zakat on gold</a></li><li><a href="savings-goal-calculator-uae.html">Savings goal planner</a></li><li><a href="examples.html">Savings examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Zakat, Gold and Savings Calculators · <a href="privacy.html">Privacy</a> · Guidance only.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var w=parseFloat(f.w.value),k=parseFloat(f.k.value),p=parseFloat(f.p.value);
+if(!(w>0)||!(p>0))return fail("Please enter the weight and the 24k price per gram.");
+var pure=w*k/24,val=pure*p,ok=pure>=85;
+show('<div>Zakat on gold</div><div class="big">'+money(ok?val*0.025:0)+'</div><table><tr><td>Pure 24k equivalent</td><td>'+pure.toFixed(2)+' g</td></tr><tr><td>Nisab</td><td>85 g</td></tr><tr><td>Gold value</td><td>'+money(val)+'</td></tr></table><p>'+(ok?"Your gold reaches nisab. Zakat is 2.5% of its value after a lunar year; scholars differ on jewellery worn regularly.":"Your gold alone is below nisab.")+'</p>');
+});
+})();
+</script>
+</body>
+</html>

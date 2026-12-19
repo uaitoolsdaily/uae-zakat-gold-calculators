@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Goal Calculator UAE: Monthly Saving Needed or Time to Goal</title>
+<meta name="description" content="Free savings goal calculator in AED. Find the monthly saving needed to reach a target, or how many months it takes.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/savings-goal-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/savings-goal-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/ar-savings-goal-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much should I save per month?","acceptedAnswer":{"@type":"Answer","text":"Enter your goal, current savings and months to get the monthly amount."}},{"@type":"Question","name":"Does it include returns?","acceptedAnswer":{"@type":"Answer","text":"Only if you enter a yearly return."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Zakat, Gold and Savings Calculators</a><a class="lang" href="ar-savings-goal-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Savings Goal Calculator</h1>
+<p class="lead">Plan your savings goal in AED.</p>
+<form id="f" class="card" novalidate>
+  <label for="goal">Savings goal (AED)</label>
+  <input id="goal" name="goal" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 50000">
+  <label for="cur">Current savings (AED)</label>
+  <input id="cur" name="cur" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="months">Months to reach it (leave empty to calculate time)</label>
+  <input id="months" name="months" type="number" min="0" step="any" inputmode="decimal" placeholder="" value="">
+  <label for="mon">Monthly saving (AED, to calculate time)</label>
+  <input id="mon" name="mon" type="number" min="0" step="any" inputmode="decimal" placeholder="" value="">
+  <label for="rate">Yearly return (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Guidance only.</strong> Zakat rules have different scholarly opinions and depend on your situation. The calculators use the commonly cited nisab of 85 grams of gold and a rate of 2.5%. Gold prices are not built in: type today's price. For rulings, ask a qualified scholar or your local authority. Not financial or religious advice.</div>
+<h2>Two ways to plan</h2><ul><li>Enter the <strong>months</strong> you have to see the monthly saving needed.</li><li>Or leave months empty and enter a <strong>monthly saving</strong> to see how long it takes.</li></ul><p>Add a yearly return if you expect one, or leave it at 0 for a safe estimate.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How much should I save per month?</summary><p>Enter your goal, current savings and months to get the monthly amount.</p></details>
+<details><summary>Does it include returns?</summary><p>Only if you enter a yearly return.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Zakat calculator</a></li><li><a href="gold-value-calculator-by-karat.html">Gold value by karat</a></li><li><a href="gold-zakat-calculator.html">Zakat on gold</a></li><li><a href="savings-goal-calculator-uae.html">Savings goal planner</a></li><li><a href="examples.html">Savings examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Zakat, Gold and Savings Calculators · <a href="privacy.html">Privacy</a> · Guidance only.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var g=parseFloat(f.goal.value),c=parseFloat(f.cur.value)||0,m=parseFloat(f.mon.value),mo=parseFloat(f.months.value),r=parseFloat(f.rate.value)||0;
+if(!(g>0)||g<=c)return fail("Please enter a goal larger than your current savings.");
+var i=r/1200,need=g-c,out="";
+if(mo>0){var pm=i===0?need/mo:(need-c*0)*i/(Math.pow(1+i,mo)-1);if(i>0){pm=(g-c*Math.pow(1+i,mo))*i/(Math.pow(1+i,mo)-1);}else pm=need/mo;out+='<div>Monthly saving needed</div><div class="big">'+money(Math.max(pm,0))+'</div>';}
+else if(m>0){var n=0,b=c;while(b<g&&n<1200){b=b*(1+i)+m;n++;}out+='<div>Time to reach goal</div><div class="big">'+n+' months</div>';}
+else return fail("Enter either months or a monthly saving amount.");
+show(out+'<table><tr><td>Goal</td><td>'+money(g)+'</td></tr><tr><td>Still to save</td><td>'+money(need)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

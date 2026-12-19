@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakat Calculator UAE: Nisab, 2.5% on Cash, Gold and Savings</title>
+<meta name="description" content="Free zakat calculator for UAE residents. Enter cash, gold, investments and debts with today's gold price to see nisab and zakat due at 2.5%.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/ar.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the nisab for zakat?","acceptedAnswer":{"@type":"Answer","text":"Commonly 85 grams of gold at today's price."}},{"@type":"Question","name":"What is the zakat rate?","acceptedAnswer":{"@type":"Answer","text":"2.5% of net zakatable wealth held for a lunar year."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Zakat, Gold and Savings Calculators</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Zakat Calculator</h1>
+<p class="lead">Estimate the zakat due on your savings, gold and investments.</p>
+<form id="f" class="card" novalidate>
+  <label for="gp">Price of 24k gold per gram (AED)</label>
+  <input id="gp" name="gp" type="number" min="0" step="any" inputmode="decimal" placeholder="type today's price" value="">
+  <label for="cash">Cash and savings (AED)</label>
+  <input id="cash" name="cash" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="gold">Gold held (grams, 24k equivalent)</label>
+  <input id="gold" name="gold" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="inv">Investments and trade goods (AED)</label>
+  <input id="inv" name="inv" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="debt">Debts you owe (AED)</label>
+  <input id="debt" name="debt" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Guidance only.</strong> Zakat rules have different scholarly opinions and depend on your situation. The calculators use the commonly cited nisab of 85 grams of gold and a rate of 2.5%. Gold prices are not built in: type today's price. For rulings, ask a qualified scholar or your local authority. Not financial or religious advice.</div>
+<h2>How this zakat estimate works</h2><ul><li>Add your cash, gold, silver-free investments and trade goods, then subtract debts due soon.</li><li>If the result is at least the nisab (85 grams of gold at today's price), zakat is <strong>2.5%</strong> of it.</li><li>Zakat is due after holding the wealth for one lunar year.</li></ul><p>Scholars differ on points such as gold jewellery worn, retirement funds and property. Ask a scholar for your case.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the nisab for zakat?</summary><p>Commonly 85 grams of gold at today's price.</p></details>
+<details><summary>What is the zakat rate?</summary><p>2.5% of net zakatable wealth held for a lunar year.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Zakat calculator</a></li><li><a href="gold-value-calculator-by-karat.html">Gold value by karat</a></li><li><a href="gold-zakat-calculator.html">Zakat on gold</a></li><li><a href="savings-goal-calculator-uae.html">Savings goal planner</a></li><li><a href="examples.html">Savings examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Zakat, Gold and Savings Calculators · <a href="privacy.html">Privacy</a> · Guidance only.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var g=parseFloat(f.gp.value),c=parseFloat(f.cash.value)||0,gw=parseFloat(f.gold.value)||0,inv=parseFloat(f.inv.value)||0,d=parseFloat(f.debt.value)||0;
+if(!(g>0))return fail("Please enter today's price of 24k gold per gram.");
+var wealth=c+gw*g+inv-d,nisab=85*g,due=wealth>=nisab?wealth*0.025:0;
+show('<div>Zakat due</div><div class="big">'+money(due)+'</div><table><tr><td>Net zakatable wealth</td><td>'+money(wealth)+'</td></tr><tr><td>Nisab (85 g of gold)</td><td>'+money(nisab)+'</td></tr></table><p>'+(wealth>=nisab?"Your wealth is at or above nisab. Zakat is due if you held it for a full lunar year.":"Your wealth is below nisab, so no zakat is due now.")+'</p>');
+});
+})();
+</script>
+</body>
+</html>
