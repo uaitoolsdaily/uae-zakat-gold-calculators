@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Value Calculator by Karat and Weight: 24K, 22K, 21K, 18K</title>
+<meta name="description" content="Free gold value calculator. Enter weight, karat and today's 24k price per gram to estimate the value of 22K, 21K or 18K gold.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/gold-value-calculator-by-karat.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/gold-value-calculator-by-karat.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/ar-gold-value-calculator-by-karat.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is gold value calculated by karat?","acceptedAnswer":{"@type":"Answer","text":"Weight x karat / 24 x the price of 24k gold per gram."}},{"@type":"Question","name":"Does this include making charges?","acceptedAnswer":{"@type":"Answer","text":"No. It is the metal value only."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Zakat, Gold and Savings Calculators</a><a class="lang" href="ar-gold-value-calculator-by-karat.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Gold Value Calculator by Karat</h1>
+<p class="lead">Estimate the value of your gold from weight and karat.</p>
+<form id="f" class="card" novalidate>
+  <label for="w">Weight (grams)</label>
+  <input id="w" name="w" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 20" value="">
+  <label for="k">Karat</label>
+  <select id="k" name="k"><option value="24">24K</option><option value="22" selected>22K</option><option value="21">21K</option><option value="18">18K</option></select>
+  <label for="p">Today's 24k price per gram (AED)</label>
+  <input id="p" name="p" type="number" min="0" step="any" inputmode="decimal" placeholder="type today's price" value="">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Guidance only.</strong> Zakat rules have different scholarly opinions and depend on your situation. The calculators use the commonly cited nisab of 85 grams of gold and a rate of 2.5%. Gold prices are not built in: type today's price. For rulings, ask a qualified scholar or your local authority. Not financial or religious advice.</div>
+<h2>Karat and purity</h2><div class="tbl"><table><tr><th>Karat</th><th>Pure gold</th></tr><tr><td>24K</td><td>99.9%</td></tr><tr><td>22K</td><td>91.7%</td></tr><tr><td>21K</td><td>87.5%</td></tr><tr><td>18K</td><td>75%</td></tr></table></div><p>The value is weight x karat/24 x the 24k price. Making charges and dealer margins are not included.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How is gold value calculated by karat?</summary><p>Weight x karat / 24 x the price of 24k gold per gram.</p></details>
+<details><summary>Does this include making charges?</summary><p>No. It is the metal value only.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Zakat calculator</a></li><li><a href="gold-value-calculator-by-karat.html">Gold value by karat</a></li><li><a href="gold-zakat-calculator.html">Zakat on gold</a></li><li><a href="savings-goal-calculator-uae.html">Savings goal planner</a></li><li><a href="examples.html">Savings examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Zakat, Gold and Savings Calculators · <a href="privacy.html">Privacy</a> · Guidance only.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var w=parseFloat(f.w.value),k=parseFloat(f.k.value),p=parseFloat(f.p.value);
+if(!(w>0)||!(p>0))return fail("Please enter the weight and the 24k price per gram.");
+var pure=w*k/24;
+show('<div>Estimated value</div><div class="big">'+money(pure*p)+'</div><table><tr><td>Pure 24k equivalent</td><td>'+pure.toFixed(2)+' g</td></tr><tr><td>Purity</td><td>'+(k/24*100).toFixed(1)+'%</td></tr></table><p>Actual selling price is usually lower because of dealer margin and making charges.</p>');
+});
+})();
+</script>
+</body>
+</html>
